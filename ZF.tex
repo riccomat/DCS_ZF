@@ -1,0 +1,508 @@
+\textnormal{ }
+\vspace{-6em}
+\chapter{Kommunikationsdienste}
+\renewcommand{\arraystretch}{2}
+\setlength{\extrarowheight}{1pt}
+\vspace{-5\baselineskip}
+\begin{table}[H]
+    \centering
+    \tabularcount
+    \begin{tabular}{| p{3cm} | p{16cm} |}
+        \hline
+        \textbf{Begriff} & \textbf{Erklärung}\\
+        \hline
+        Acknowledged Service & \textnormal{Bei einem bestätigten Dienst erhält der Sender eine Rückmeldung, ob das Datenpaket korrekt angekommen ist. Der Vorteil ist, dass der Empfänger einen gesicherten Datenfluss sicherstellt und eine eventuelle Flow Control. Der Nachteil ist, dass diese Verbindung aufwendig und nicht immer sinnvoll.}\\
+        & \textbf{Beispiel:}\textnormal{ TCP}\\
+        \hline
+        Connection Oriented& Ein Verbindungsorientierter Dienst hat drei Phasen. Die Verbindung läuft immer nach demselben Muster ab:\\
+        & 
+        \vspace{-5\baselineskip}
+        \begin{enumerate}
+        \setlength{\itemsep}{0pt}
+        \setlength{\parskip}{0pt}
+        \item Setup (Verbindungsaufbau)
+        \item Data (Daten-Transfer)
+        \item Release (Verbindungsabbau)
+        \end{enumerate}\\
+        & Die Vorteile eines Verbindungsorientierten sind, dass das Netz die Parameter kennt und dass die Ressourcen der Verbindung reservierbar sind. Der Nachteil: Aufwendige Signalisierung.\\
+        & \textbf{Beispiel:}\textnormal{ TCP, I$^2$C, Telefonie}\\
+        \hline
+        Connectionless Service & \textnormal{Ein verbindungsloser Dienst besitzt diese Phasen nicht und verifiziert nicht, ob der Empfänger überhaupt hier ist. Diese Verifikation muss in einer höheren Ebene bzw. Instanz getätigt werden. Diese Verbindung ist schnell und effizient, jedoch kennt das Netz die Parameter der Verbindung nicht (TX/RX müssen matchen).}\\
+        & \textbf{Beispiel:}\textnormal{ UDP, UART, Post, IP}\\
+        \hline
+        Datagram Service & \textnormal{Datagram Dienste sind verbindungslose und unbestätigte Dienste.}\\
+        & \textbf{Beispiel:}\textnormal{ IP, UDP}\\
+        \hline
+        Duplex & \textnormal{Die Verbindung funktioniert parallel in beide Richtungen.}\\
+        & \textbf{Beispiel:}\textnormal{ RS232, LAN, TCP}\\
+        \hline
+        Half-Duplex & \textnormal{Die Nutzdaten werden zeitversetzt in beide Richtungen über eine Leitung gesendet.}\\
+        & \textbf{Beispiel:}\textnormal{ Funkgeräte, I$^2$C}\\
+        \hline
+        Kommunikationsdienste & Verbindungen, welche Kommunikation ermöglichen können verschiedene Eigenschaften besitzen. Diese Eigenschaften beschreiben die Art der Verbindung und wie sie sich verhalt, wie viele Teilnehmer usw.\\
+        & Kommunikationssysteme sind heute meist 'verteilte Systeme'. Mehrere CPUs sind örtlich verteilt. Dies bring neue Herausforderungen mit sich:\\
+        & \vspace{-5\baselineskip} \begin{itemize}
+        \setlength{\itemsep}{0pt}
+        \setlength{\parskip}{0pt}
+        \item Koordination der Teilsysteme
+        \item Latenz bei der Übertragung von Nachrichten
+        \item Interoperabilität: Die Geräte müssen GLOBAL miteinander funktionieren. Dies verlangt nach Standardisierung und Rücksicht aller Hersteller.
+        \end{itemize}\\
+        \hline
+        Multiplexing & \textbf{Raum-Multiplex} \\
+        & \textnormal{Beim Multiplexing werden mehrere Signale über eine Leitung an mehrere Empfänger übertragen.}\\
+        & \textbf{Zeit-Multiplexing (TDM)}\\
+        & \textnormal{Es gibt ansynchronous und synchronous Modis. Synchronous zb: ISDN, Satellit und Mobilfunkt. Asynchronous zb ATM (Asynchronous Transfer Mode).}\\
+        & \textbf{Frequenz-Multiplexing (FDM)} \\
+        & \textnormal{Beispiel: WDM (Wavelength Division Multiplex) auf Glasfaser.}\\
+        & \includegraphics[width =  0.15\columnwidth]{Bilder/Bild_2025-03-11_110741349.png}\includegraphics[width =  0.15\columnwidth]{Bilder/Bild_2025-03-11_111042856.png}\\
+        \hline
+        Simplex & \textnormal{Die Verbindung funktioniert nur in einer Richtung.}\\
+        & \textbf{Beispiel:}\textnormal{ DVB-S, Radio}\\
+        \hline
+        Unacknowledged Service & \textnormal{Bei einem unbestätigten Dienst erhält der Sender keine Rückmeldung. Er sendet die Datenpakete, ohne sich um diese nacher zu kümmern. Der Vorteil: Schnell und Effizient. Der Nachteil: Höhere Schichten müssen die Integrität der Daten sicherstellen.}\\
+        & \textbf{Beispiel:}\textnormal{ UDP, IP, UART}\\
+        \hline
+    \end{tabular}
+\end{table}
+\vspace{-2em}
+\chapter{Referenzmodelle}
+\vspace{-2em}
+\begin{longtable}{|p{3cm}|p{16cm}|}
+\hline
+\textbf{Begriff} & \textbf{Erklärung} \\
+\hline
+        Kommunikationsprotokolle & \textnormal{Protokolle sind Verhaltensvorschriften, welche vorschreiben, wie man sich für jegliche Situation zu verhalten hat. Es ist also unabdingbar, solche Kommunikation als FSM-Systeme zu implementieren. Kommunikationsprotokolle sind also kommunizierende, verteilte Algorithmen.}\\
+        & \textnormal{Die Protokolle kommunizieren 'Peer to Peer'. Die TCP-Schicht kommuniziert immer mit der TCP-Schicht des anderen Systems.}\\
+        & \includegraphics[width =  0.2\columnwidth]{Bilder/Bild_2025-02-26_120043186.png}\includegraphics[width =  0.3\columnwidth]{Bilder/Bild_2025-02-26_120619088.png}\\
+        & \textbf{Encapsulation}\\
+        & \textnormal{Jede Schicht fügt der Nachricht noch etwas dazu, welches dann vom Empfangssystem wieder entfernt wird (von der zuständigen Schicht):}\\
+        \hline
+        OSI-Referenzmodell & \textnormal{Aus der Datentechnik kommt die Aufteilung in funktionale Schichten:}\\
+        &
+        \vspace{-5\baselineskip}
+        \begin{itemize}
+        \setlength{\itemsep}{0pt}
+        \setlength{\parskip}{0pt}
+        \item \textbf{OSI Modell: }\textnormal{Referenzmodell (keine Implementation)}
+        \item \textbf{TCP/IP Modell: }\textnormal{Referenzmodell für das Internet}
+        \end{itemize}\\
+        &
+        \includegraphics[width =  0.2\columnwidth]{Bilder/Bild_2025-02-26_114735639.png}\\
+        \hline
+        Referenzmodelle & \textnormal{Die Referenzmodelle sind Betrachtungsweisen, welche verschiedene Sichten auf eine Verbindung ermöglicht. Grundlegend der Telekommunikation ist die Aufteilung der Verbindung in:}\\
+        &
+        \vspace{-5\baselineskip}
+        \begin{itemize}
+        \setlength{\itemsep}{0pt}
+        \setlength{\parskip}{0pt}
+        \item \textbf{Übertragung: }\textnormal{Technik, um Information über eine Strecke zu übertragen.}
+        \item \textbf{Vermittlung: }\textnormal{Technik um in in einem Knoten die Information vom Eingang zum gewünschten Ausganz zu vermitteln.}
+        \end{itemize}\\
+        &
+        \includegraphics[width =  0.3\linewidth]{Bilder/Bild_2025-02-26_113925072.png}\\
+        \hline
+        TCP/IP Modell & \includegraphics[width =  0.150\columnwidth]{Bilder/Bild_2025-02-26_114959072.png}\\
+        \hline
+        Welche Geräte auf welcher Schicht? & \includegraphics[width = 0.3\columnwidth]{Bilder/Bild_2025-06-03_110419113.png}\\
+        \hline
+\end{longtable}
+\vspace{-3em}
+
+\chapter{Übermittlungstechnik}
+\vspace{-2em}
+\begin{longtable}{|p{3cm}|p{16cm}|}
+\hline
+\textbf{Begriff} & \textbf{Erklärung} \\
+\hline
+10Base-T Leitungscodierung & \includegraphics[width =  0.3\columnwidth]{Bilder/Bild_2025-05-20_161215442.png}\\
+\hline
+ARQ - Automatic Request & \includegraphics[width = 0.2\columnwidth]{Bilder/Bild_2025-06-03_160704702.png}\\
+& \textbf{Idle Request: }\textnormal{Jeder vom Sender abgesendete Datenframes wird vom Empfänger durch einen ACK beantwortet, falls er korrekt angekommen ist. Das nächste Datenframe wird erst gesendet, wenn ein ACK zurückgekommen ist. Wird ein NACK zurückgesendet, kam das Paket falsch an.}\\
+& \textbf{Sequenznummern (Idle Request): }\textnormal{Idle RQ benötigt zwei Sequenznummern. ACK muss auch nummeriert werden.}\\
+& \includegraphics[width = 0.2\columnwidth]{Bilder/20250617_121258544_iOS.png}\\
+\hline
+Bit Stuffing & Definiertes Bitmuster 01111110 (sync) kann auch im Datenstrom vorkommen. $\rightarrow$ Bit Stuffing (Nach 5 aufeinanderfolgenden einsen eine 0 einfügen).\\
+& \includegraphics[width = 0.3\columnwidth]{Bilder/DCS - NOTES.JPEG}\\
+\hline
+Circuit Switching (Leitungsvermittlung) & \textnormal{Eine verbindungsorientierte Vermittlungstechnik. Eine Verbindung wird durchgeschaltet und steht exklusiv für diese Verbindung zur Verfügung. Vorteile:}\\
+& \vspace{-5\baselineskip}\begin{itemize}
+\setlength{\itemsep}{0pt}
+    \setlength{\parskip}{0pt}
+    \item Wenig Störanfällig
+    \item Volle Bandbreite für eine Verbindung
+    \item für Isochrone Medien
+\end{itemize}\\
+& \textbf{Nachteil: }Unflexibel (parallele Verbindungen nötig für Peak-Traffic)\\
+\hline
+Continuous RQ Protokoll & \textnormal{Bei Continuous Request werden mehrere Frames nacheinander gesendet. Sie werden dann beim Sender gelöscht, wenn die dazugehörige Bestätigung eintrifft. Um Kanal optimal auszunutzen, müssen doppelt so viele Frames gesendet werden, wie im Kanal Platz haben.}\\
+& \includegraphics[width = 0.15\columnwidth]{Bilder/Bild_2025-06-03_162620754.png}\\
+& \textbf{Go Back N: }\textnormal{Bestätigt mit der ACK-Sequenznummer N, dass alle Frames bis Sequenznummer N korrekt angekomme sind. Kommt N fehlerhaft an, so sendet der Empfänger NACK N. Der Sender sendet dann erneut alle Frames ab Frame N.}\\
+& \textbf{Selective Repeat: }\textnormal{Empfänger fordert genau die fehlerhaft empfangenen Frames nochmals an. Viel Programmieraufwand...}\\
+\hline
+Flow Control & Flusssteuerung zwischen Sensder und Empfänger:\\
+& \textbf{X-On / X-Off: }\textnormal{Der Empfänger sendet bei drohender Überlast ein X-Off, worauf der Sender mit dem Senden wartet, bis ein X-On übermittelt wird.}\\
+&\textbf{Bei Idle RQ: }\textnormal{Einfach bei korrekt empfangenen Frame das ACK später zustellen}\\
+\hline
+Kabeltypen & \includegraphics[width = 0.3\columnwidth]{Bilder/Bild_2025-06-03_112233320.png}\\
+\hline
+Kanal Model - BSC (Binary Symmetric Channel) & \includegraphics[width = 0.2\columnwidth]{Bilder/Bild_2025-06-03_155232208.png} \includegraphics[width = 0.3\columnwidth]{Bilder/Bild_2025-06-03_155347579.png}\\
+& \textbf{Massnahmen für zuverlässige Übertragung: }\textnormal{möglichst kleine Frames bilden, mit Anfangsmarkierung (Sequenznummern) und Prüfsumme.}\\ 
+\hline
+Link-Auslastung & \textnormal{Die Effizienz der Auslastung: $U = \frac{T_{FT}}{T_T}$.} \\
+& \includegraphics[width = 0.2\columnwidth]{Bilder/Bild_2025-06-03_161810096.png}\\
+& \textnormal{$v_p = 200\cdot10^6\frac{m}{s}$ Propagationsgeschwindigkeit. Bitlänge: $L_p = \frac{v_p}{r}$, wobei $r$ die Bitrate in Bit/s ist.}\\
+\hline
+Leitungscodierung & \textnormal{Mit der Leitungscodierung wird festgelegt, wie die digitale Informationen übertragen werden. Eigenschaften für gute Leitungscodes:}\\
+&
+\vspace{-5\baselineskip}
+\begin{itemize}
+    \setlength{\itemsep}{0pt}
+    \setlength{\parskip}{0pt}
+    \item Gleichstromfrei
+    \item Unterstützen die Synchronisation
+    \item Haben wenig 0-Durchgänge
+\end{itemize}\\
+\hline
+Manchester Code & \includegraphics[width =  0.08\columnwidth]{Bilder/Bild_2025-05-20_160701695.png}\\
+\hline
+Paket Switching & \textnormal{Daten gehen als autonome Pakete durch das Netzwerk. Die Strecken werden von allen Verbindungen gleichzeitig genutzt. Vorteil:}\\
+&
+\vspace{-5\baselineskip}
+\begin{itemize}
+\setlength{\itemsep}{0pt}
+    \setlength{\parskip}{0pt}
+    \item sehr flexibel und robust
+\end{itemize}\\
+&
+\textnormal{Nachteil:}\\
+&
+\vspace{-5\baselineskip}
+\begin{itemize}
+\setlength{\itemsep}{0pt}
+    \setlength{\parskip}{0pt}
+    \item Traffic unbekannt, Ressourcen nicht reservierbar
+    \item QoS nicht garantiert
+\end{itemize}\\
+\hline
+Paket Switching mit virtual Circuits & \textnormal{ATM (Asynchronous Transfer Mode) haben 'Virtual Channels'. Bei diesem Verfahren emuliert ein Paketvermitteltes Netz einen Circuit. Alle Pakete gehen denselben weg, weil zuerst signalisiert wird. Vorteile:}\\
+&
+\vspace{-5\baselineskip}
+\begin{itemize}
+\setlength{\itemsep}{0pt}
+    \setlength{\parskip}{0pt}
+    \item Flexibel, Ressourcen reservierbar (QoS garantiert)
+    \item Reihenfolge wird eingehalten
+\end{itemize}\\
+&
+\textnormal{Nachteile:}\\
+&
+\vspace{-5\baselineskip}
+\begin{itemize}
+\setlength{\itemsep}{0pt}
+    \setlength{\parskip}{0pt}
+    \item Aufwand (Signalisierung/Labeling)
+\end{itemize}\\
+\hline
+Paketgrösse/ Paketisierungsverzögerung & \textnormal{Die Paketgrösse ist ein unscheinbarer aber wichtiger Parameter. Grosse Pakete nutzen den Kanal besser, jedoch sind kleine Pakete besser für langsame Quellen, welche keine Verzögerung vertragen (zB Telefon).}\\
+\hline
+Sliding Window Verfahren & \includegraphics[width =  0.3\columnwidth]{Bilder/Bild_2025-06-17_140710279.png}\\
+& Das Sende-Fenster schiebt sich wie ein Fenster über die Kette der zu sendenden Frames. Wird ein Frame gesendet, wird OSG inkrementiert (Fenster wird grösser). Kommt ein ACK an, wird USG inkrementiert (Fenster wird kleiner). Wird $k = K$, blockiert das System und es wird kein weiterer Frame gesendet.\\
+\hline
+Übertragungstechnik & \includegraphics[width = 0.35\columnwidth]{Bilder/Bild_2025-06-03_111935053.png}\\
+\hline
+\end{longtable}
+\vspace{-3em}
+\chapter{LAN}
+\vspace{-2em}
+\begin{longtable}{|p{3cm}|p{16cm}|}
+\hline
+\textbf{Begriff} & \textbf{Erklärung} \\
+\hline
+DNS: Domain Name System & \textnormal{IP-Adressen kann man sich nicht leicht merken. Dank dem DNS können Namen von Server und Hosts in Adressen aufgelöst werden. Ein DNS-Server kann die IP-Adresse für das Format www.hslu.ch zurückliefern. DNS hat eine Baum-Struktur. Root Domain zuoberst. Darunter sind die top-level domains. Diese beinhalten zwei Gruppen (Kommerziell, Länder). Eigene TLD können beantragt werden.}\\
+\hline
+Domain Name Space & \textnormal{DNS hat eine Baum-Struktur.}\\
+& \includegraphics[width =  0.12\columnwidth]{Bilder/Bild_2025-05-20_144241157.png}\\
+& \textnormal{www.hslu.ch Domain. mycampus.hslu.ch subdomain.  server01.hslu.ch Host.}\\
+& \textbf{Second Level Domains}\\
+& \textnormal{Second Level Domains enthalten Hosts und andere Subdomains. Solche Second Level Domains können durch Firmen und Privatpersonen in den top-level Domains registrieren.}\\
+& \textbf{Beispiel:}\\
+& \textnormal{www.hta.fhz.ch ist eine URL, für die Subdomain hta unter der second-level Domain fhz in der top-level Domain ch. Heisst der Mailserver: https://webmail.hta.fhz.ch ist der Webserver 'webmail' und befindet sich in der Domain hta.fhz.ch. Heisst der Hostname genau wie der gesamte Domain Name Pfad, nennt man FQDN (fully qualified domain name).}\\
+& \textbf{Rollen im DNS}\\
+& \textnormal{Im DNS gibt es verschiedene Schlüsselrollen: }\textbf{Resolver und Name Server.}\textnormal{ Resolvers werden Clients genannt, welche vom DNS einen Hostname in eine IP auflösen lassen wollen. Sind Teil der aufrufenden Applikation oder Teil des TCP/IP Protokoll Stacks. Name Server sind hosts, welche den Request eines Resolvers beantworten. Es gibt primary, secondary und caching-only Namer Server. Mehrere Rollen können vom selben Server eingenommen werden.}\\
+& \includegraphics[width = 0.3\columnwidth]{Bilder/Bild_2025-06-03_115334122.png}\\
+\hline
+IEEE 802.2 & \textnormal{Der Standard IEEE 802.2 definiert die LAN Verbindung. Alle Substandards definieren weitere Dinge für die unteren Layer: Software, Firmware, Chips, Kabel, Stecker etc.}\\
+\hline
+Internet & \textnormal{Das Internet ist das Vernetzen der Netze. Die Daten werden in IP-Pakete gepackt. IP ist ein Datagram Dienst. Es ist ein echt offenes System, die Technik ist öffentlich. Die Bandbreite wird dynamisch je nach Verkehr unter der Benutzer auf.}\\
+& \textbf{Hierarchie des Internets}\\
+& \textnormal{Das Internet ist hierarchisch aufgebaut:}\\
+& \includegraphics[width =  0.1\columnwidth]{Bilder/Bild_2025-03-11_115107307.png}\\
+& \textbf{Adressierung im Internet}\\
+&  \textnormal{Die Adressierung wird in Adressen und Namen aufgeteilt. Namentlich sind dies IP-Adressen und Hostnamen. Im DNS (Domain Name System) werden die IP-Adressen mit den Hostnames verknüpft.}\\
+\hline
+LAN & \textnormal{Das IEEE hat Vorschläge zur Standardisierung erwartet mit folgenden Vorgaben:}\\
+&
+\vspace{-5\baselineskip}
+\begin{itemize}
+\setlength{\itemsep}{0pt}
+    \setlength{\parskip}{0pt}
+    \item Shared Medium
+    \item Verteilte, gleichwertige Geräte (alle haben dasselbe Protokoll)
+\end{itemize}\\
+&
+\textbf{LAN: }\textnormal{Local Area Network}\\
+&
+\textbf{MAN: }\textnormal{Metropolitan Area Network ($<100km$)}\\
+&
+\textbf{WAN: }\textnormal{Wide Area Network (Global)}\\
+& \textnormal{Der Datalink Layer vom OSI-Referenzmodell wird nochmals unterteilt:}\\
+& \includegraphics[width =  0.2\columnwidth]{Bilder/Bild_2025-03-11_114230847.png}\\
+& \textbf{LLC: }\textnormal{Das Logical Link Control verbindet sich zum Layer 3}\\
+& \textbf{MAC: }\textnormal{Das MAC realisiert den Zugriff auf physical Layer}\\
+\hline
+LAN Topologien & \includegraphics[width = 0.2\columnwidth]{Bilder/Bild_2025-06-03_113048809.png}\\
+\hline
+Hostnames & \textnormal{Es ist möglich neben IP-Adressierung auch mit logischen Namen die Hosts zu adressieren. Diese Namen sind einfacher zu merken als IP-Adressen.}\\
+& \textbf{Hostname resolution}\\
+& \textnormal{Verwendet einen hierarchischen, weltweit eindeutigen  Hostnamen. Wie zb server.hslu.ch. Mittels DNS-Server wird die IP Adresse aufgelöst. Mittlerweile abgelöst, da das Hosts File zum Flaschenhals des Internets wurde.}\\
+& \textbf{NetBIOS resolution}\\
+& \textnormal{Verwendet flache Namen wie SERVER01. IP-Adresse kann mittels NetBIOS Nameserver oder Broadcasts aufgelöst werden.}\\
+\hline
+NAT \& PAT & \textnormal{Ein Router kann mit NAT (Network Address Translation) eine Zuordnung zwischen weltweit gültigen Adressen und privaten Adressen realisieren. Dies realisiert er, indem er den ausgehenden Paketen die Adresse durch die weltweit gültige Adresse ersetzt. Bei PAT (Port Address Translation) wird eine zusätzliche Funktion beschrieben, bei welcher verschiedene Ports für verschiedene Hosts hinter dem Router verwendet werden.}\\
+\hline
+Router & \textnormal{Router besitzen an jedem Port eine eigene IP Adresse. Router packen die L3-Pakete aus den L2-Frames aus und routen diese weiter (Zielhost oder nächster Router auf Weg zu Zielhost). Es wird dann wieder in ein passendes L2-Frame verpackt. Die Routing Table führt ein 'Spick Zettel', welcher mit Hilfe von Routing Programmen aktualisiert wird. Diese Tabelle enthält Infos, welcher Anschluss der beste ist um Pakete an die richtige Stelle weiterzuleiten.}\\
+\hline
+TCP/IP & \textnormal{TCP/IP ist der grundlegende Protokoll-Stack im Internet. Es besteht aus zwei Komponenten: TCP (Transmission Control Protocol) und IP (Internet Protocol).}\\
+\textbf{TCP: }&\textnormal{TCP ist verantwortlich für die end-zu-end Datenintegrität einer Verbindung}\\
+\textbf{IP: }&\textnormal{IP definiert wie ein Paket strukturiert sein muss, damit es im Internet zum Ziel weitergeleitet werden kann. TCP befindet sich im OSI-Layer 4 und IP auf dem Layer 3}\\
+\hline
+VLAN & \textnormal{VLAN erlauben mehrere LAN am selben Switch betreiben, welche komplett voneinander getrennt sind. Einem VLAN wird ein Subnet zugewiesen (üblicherweise). VLAN zu VLAN Kommunikation läuft über einen Router.}\\
+& \textbf{Trunks}\\
+& \textnormal{Trunks transportieren mehrere VLAN-Frames auf einer physikalischen Verbindung. VLAN Frames enthalten ein 4 Byte grosses Tag-Feld im Ethernet Header. Ein Trunk hat an einen physikalischen Anschluss, es werden aber virtuelle Subinterfaces erzeugt. In der Praxis werden Layer-3-Switches verwendet, welche kleine Router bereits im Switch integriert sind.}\\
+& \textbf{VLAN-Tag}\\
+& \textnormal{Im Header sind 12Bit für die VLAN-ID reserviert. (4096-2) mögliche VLANs}\\
+& \includegraphics[width =  0.5\columnwidth]{Bilder/Bild_2025-05-21_095743826.png}\\
+\hline
+\end{longtable}
+\vspace{-3em}
+\chapter{IP}
+\vspace{-2em}
+\begin{longtable}{|p{3cm}|p{16cm}|}
+\hline
+\textbf{Begriff} & \textbf{Erklärung} \\
+\hline
+Adressierungsvorgang und ARP & \textnormal{Ein Host bearbeitet Frames, die an seine MAC-Adresse oder an die Broadcast Adresse gerichtet sind. Wenn ein Host ein Paket senden will, prüft er mit Hilfe der Subnetmaske, ob das Ziel im selben Subetz ist. Falls ja, sendet er das Paket in einem Frame direkt an die MAC-Adresse des Zielhosts. Falls nicht, wird das Paket in einem Frame an die MAC-Adresse des Default Gateways.}\\
+& \textnormal{Kennt der Host die MAC-Adresse einer Maschine nicht, macht er ein ARP-Request (Address Resolution Protocol) mit der Ziel-IP-Adresse und der Broadcast MAC Adresse. Nur der angefragte Host antwortet mit einem Frame. Dieser Frame enthält die gesuchte MAC-Adresse im Absender-Feld.}\\
+\hline
+CIDR - Classless Inter-Domain Routing & \textnormal{CIDR wird heute vorallem im öffentlichen Bereich verwendet. Es handelt sich um eine Adressierung ohne Klassen. CIDR erlaubt dadurch Route Aggregation und die Routing Tables des Internet Backbones werden kleiner. Alle Router müssen dafür die Netzwerk-Adresse und die Subnet Mask des Netzwerkes mitteilen. CIDR erlaubt Supernetting, Adressbereiche zusammenfassen, welche eigentlich zu separaten Netzen gehören. Notation:}\\
+& \mintinline{C}{88.126.32.0/12}\textnormal{ (12 Bits gehören zur Subnetmaske)}\\
+& \textbf{Anzahl Subnetze}\\
+& \textnormal{Die Anzahl Subnetze kann wie folgt berechnet werden: $N_{Subnet} = 2^n$}\\
+& \textnormal{Mit $n$ die Anzahl Subnet Bits.}\\
+& \textbf{Anzahl Hosts}\\
+& \textnormal{Die Anzahl der Hosts kann wiefolgt berechnet werden: $N_{Hosts} = 2^m-2$}\\
+&\textnormal{Mit $m$ die Anzahl Host-Bits.}\\
+&\textnormal{Sind alle Host-Bits 0, handelt es sich um die Netzwerkadresse, sind alle Host-Bits 1, handelt es sich um die Breadcast adresse.}\\
+\hline
+Classful Addressing (IPv4 Adressierungsklassen) & \includegraphics[width =  0.25\columnwidth]{Bilder/Bild_2025-03-24_134444473.png}\includegraphics[width = 0.3\columnwidth]{Bilder/Bild_2025-06-03_134227078.png}\\
+& \textnormal{Erkennen der einzelnen Klassen kann über die Subnetmaske oder auch über die Anfangszahl der IP-Adresse geschehen:}\\
+\hline
+IP & \textnormal{IP ist ein Datagram Service. Jedes Paket ist autonom unterwegs und wenn eine Übertragung mehrere Pakete beinhaltet, muss der Weg im Netz für jedes Paket NICHT immer gleich sein.}\\
+& \textnormal{$\rightarrow$ Es gibt kein Wissen über den Datenstrom im Netz, keine Reservation möglich, es ist kein QoS garantierbar.}\\
+& Jede IP-Adresse bezeichnet eindeutig einen Host an einen Netz-Anschluss. Diese Adressen sind 32 Bits lang und sind in \mintinline{C}{netid} und \mintinline{C}{hostid} aufgeteilt. Es sind zwei Versionen in Gebrauch: IPv4 und IPv6, wobei v6 128 Bit Adressen hat. Gängig ist aber IPv4.\\
+\hline
+IP-Adressierung & \textnormal{Alle Hosts-Anschlüsse im Internet müssen mit mindestens folgenden Parameter versehen werden:}\\
+&
+\vspace{-5\baselineskip}
+\begin{itemize}
+\setlength{\itemsep}{0pt}
+    \setlength{\parskip}{0pt}
+    \item IP-Adresse
+    \item Subnet-Maske
+    \item Default Gateway (meistens Router)
+\end{itemize}\\
+&
+\textnormal{Dies kann durch manuelles Eingeben (statisch) oder durch das Beziehen bei einem DHCP-Server geschehen. Die Subnet-Maske hat ebenfalls 32-bit und ist da 0, wo die Bits als Host-ID betrachet werden sollen.}\\
+\hline
+IPv6 & IPv6 Adressen sind 128 Bit lang. Mit den v6 Adressen wird der Public zu Private NAT eliminiert. Damit wird die End-to-End Kommunikation möglich! Eliminiert werden Broadcast Adressen. IPv6 besitzt unicast, multicast und anycast Adressen. Der Header ist einfacher und unterstützt die Effizienz des Routers.\\
+\hline
+IPv6 Header & \includegraphics[width = 0.3\columnwidth]{Bilder/Bild_2025-06-18_112049388.png}\\
+& Die 40 Bytes sind fix. Während der Übermittlung ist keine Fragmentierung erlaubt. Primär besitzt IPv6 einen Basisheader. Für weitere Funktionalitäten können zusätzliche Header hinzugefügt werden. Die Reihenfolge ist empfohlen wiefolgt zu machen:\\
+& \includegraphics[width =  0.25\columnwidth]{Bilder/Bild_2025-06-18_112435106.png}\\
+\hline
+IPv6 Adressierung & Keine Klassen. Immer 64 Bit Netz und 64 Bit Host. Gruppiert sind sie in 16 Bit Zahlen im Hex-Format, unterteilt in Doppelpunkten.\\
+& Basic Adresse: 2001:0AD4:0000:CAFE:0000:0000:0000:0001\\
+& Führende Nullen können weggelassen werden: 2001:AD4:0:CAFE:0:0:0:1\\
+& Einmalig können mehrere Blöcke aus Nullen durch '::' weggelassen werden: 2001:AD4:0:CAFE::1\\
+& Für die Ports Eckige Klammern: [2001:AD4:0:CAFE::1]:443\\
+& Für UNC Pfade dürfen keine Doppelpunkte beinhalten: backslash backslash 2001-AD4-0-CAFE--1.ipv6-literal.net backslash bilder\\
+\hline
+Loopback Adressen & \textnormal{Die Daten, welche an die Loopback-Adresse gesendet werden, bleiben innerhalb des Geräts und werden nicht über das Netzwerk gesendet:}\\
+&\includegraphics[width = 0.2\columnwidth]{Bilder/Bild_2025-06-03_134741301.png}\\
+\hline
+Private Adressen & \textnormal{Private Adressen sind reservierte Adressen, welche im Internet nicht geroutet werden (Pakete werden von Routern zerstört). Sie können von allen Benutzern überall in der ganzen Welt benutzt werden. Private Adressbereiche sind:}\\
+& \includegraphics[width = 0.2\columnwidth]{Bilder/Bild_2025-06-03_134727460.png}\\
+\hline
+Subnet Maske & \textnormal{Die Subnet Maske ist eine Schablone, welche angibt, welche Bits einer IP-Adresse als Netz- und Hostbits zu interpretieren sind. Die Subnet Maske hat von links kommend nur 1en und dann nur 0en. Hat eine Subnet Mask mehr 1en als die zugehörige Subnet Mask der Netzwerkklasse, so beschreiben diese die Subnet-ID.}\\
+& \includegraphics[width =  0.2\columnwidth]{Bilder/Bild_2025-03-24_135736163.png}\\
+& \textbf{Anwendung der Subnet Maske}\\
+& \textnormal{Die IP-Adresse und die Subnet Mask ermöglichen einem System festzustellen, ob das Zielsystem im selben Subetz ist oder es an den Default Gateway weitergeleitet werden muss.}\\
+& \includegraphics[width =  0.2\columnwidth]{Bilder/Bild_2025-03-24_140331476.png}\\
+& \textnormal{Ein Resultat 0 von dieser Rechnung bedeutet, dass Ziel und Host im selben Netz ist. $\rightarrow$ kein Umleiten nötig.}\\
+\hline
+TCP / IP & \includegraphics[width =  0.3\columnwidth]{Bilder/Bild_2025-04-01_170923271.png} \includegraphics[width =  0.2\columnwidth]{Bilder/Bild_2025-06-03_142806335.png}\\
+& \textnormal{Wie man feststellt, folgendes wurde bei v6 weggelassen: IHL, Identifier, Flag, Fragment Offset, Header Checksum, Options \& Padding. Dazu gekommen sind Flow Label und Next Header. Im Grundsatz: Weniger Infos, jedoch grössere Quelladressen und Zieladressen.}\\
+\hline
+VLSM - Variable Length Subnet Masking & \textnormal{VLSM erlaubt es für jedes Subnetz eine eigene Subnet Mask zu gebrauchen. Die Router müssen VLSM unterstützen und die Routingprotokolle müssen natürlich die Masken mit der Netz-Information mit übertragen. Mit VLSM können Subnetze weiter unterteilt werden.}\\
+\hline
+\end{longtable}
+\vspace{-3em}
+\chapter{Internet Protokolle}
+\vspace{-2em}
+\begin{longtable}{|p{3cm}|p{16cm}|}
+\hline
+\textbf{Begriff} & \textbf{Erklärung} \\
+\hline
+BGP - Border Gateway Protocol & \textnormal{Ebenfalls ein externes routing Protokoll. Braucht TCP um Verbindungsinformationen auszutauschen. Optimiert WEg gemäss gegebener Metrik. Es stellt nur notwendige Informationen zur Verfügung. Wird für Transit in andere Netze verwendet (CH, AT, DE, ...).}\\
+\hline
+DHCP - Dynamic Host Configuration Protocol &\textnormal{Ein DHCP Server vergibt IP-Adressen, Subnetmaske und Default-Gateway auf andere Hosts. Es basiert auf UDP. Requests gehen an Port 67, und Antworten kommen über Port 68. Wenn beim Client keine Adressen bekannt sind, schickt der Client mit der Adresse 0.0.0.0. Erhält der Client keine Adresse, wird via Automatic Private IP Adressing eine zufällige Adresse im Range 169.254.0.0/16 genommen und prüft via ARP, ob ein anderer Client diese Adresse besitzt.}\\
+\hline
+EGP - Exterior Gateway Protocol & \textnormal{EGP ist ein externes routing Protokoll, basierend auf IP.  Wurde entwickelt um autonome Systeme an das Internet zu binden. Es ist statisch, Admin muss eintragen, welches Netz geroutet wird. Es richtet sich nur nach der Erreichbarkeit.}\\
+\hline
+FTP - File Transfer Protocol & \textnormal{FTP ist ein verbindungsorientiertes Protokoll für den File-Transfer. Port 21 für Steuerverbindung und Port 20 für die Datenverbindung. Basiert auf Client-Server Modell. Es muss ein User auf dem Server für FTP eingerichtet sein. Sichere Alternative: SFTP.}\\
+\hline
+ICMP - Internet Control Message Protocol & \textnormal{ICMP ergänzt IP um Steuerungs- und Kontrollaufgaben und gehört zum Layer 3 und benutzt IP-Pakete. Es hat die Protokoll-Nr. 1. Es ermöglicht:}\\
+&
+\vspace{-5\baselineskip}
+\begin{itemize}
+\setlength{\itemsep}{0pt}
+\setlength{\parskip}{0pt}
+\item Statusabfragen mit Echo-Meldungen (Verfügbarkeit vom Zielsystem nachweisen)
+\begin{itemize}
+\setlength{\itemsep}{0pt}
+\setlength{\parskip}{0pt}
+\item Echo Request
+\item Destination Unreacheable
+\item Time To Live Exceedeed
+\end{itemize}
+\item Beispiele:
+\begin{itemize}
+\setlength{\itemsep}{0pt}
+\setlength{\parskip}{0pt}
+\item Ping
+\item Traceroute basiert auf Ping
+\end{itemize}
+\end{itemize}\\
+\hline
+IGMP - Internet Group Management Protocol & \textnormal{IGMP erlaubt das Senden von Multicasts. IGMP basiert direkt auf IP und hat Protokoll Nummer 1 und verwendet Class D Adressen. Rechner melden mit Host-Membership-Queris den Router, dass sie einer Gruppe angehören wollen. Die Router mappen dann die Class D Adressen auf die entsprechenden Hosts. Wird nicht im Internet verwendet.}\\
+\hline
+Interne / Externe Protokolle & \textnormal{Interne Protokolle sind Protokolle, welche innerhalb eines LANs kommunizieren. Externe Protokolle sind Protokolle, welche von einem LAN in ein WAN kommunizieren.}\\
+\hline
+Mail Protokolle - SMTP / POP3 / IMAP4 & \textnormal{SMTP (Simple Mail Transfer Protocol) und POP3(Post Office Protocol Version 3) sind Protokolle für den Mail-Verkehr.  Setzt auf TCP und benutzt Port 25. SMTP ist für das Senden von Mails. POP3 poppt das Mail vom Server mit Löschen, IMAP4 kopiert das Mail vom Server.}\\
+\hline
+OSPF - Open Shortest Path First & \textnormal{Bei OSPF handelt es sich um ein internes routing Protokoll. Es ist ein Link State routing Protokoll. Die Netztopologie wird mitgeteil und verschieden wählbare Parameter sind als Metrik verfügbar}\\
+\hline
+RIP - Routing Information Protocol & \textnormal{Bei RIP handelt es sich um ein internes routing Protokoll. Dabei tauschen die Router untereinander Informationen über angeschlossene Router untereinander aus. So wird über eine gewisse Zeit das gesamte Netzwerk für alle Router bekannt. Wird ca. alle 30s neu versendet.}\\
+& \includegraphics[width =  0.2\columnwidth]{Bilder/Bild_2025-05-20_142823711.png}\\
+\hline
+SNMP - Simple Network Management Protocol & \textnormal{Dient dem Überwachen und Managen von Netzen und Netz-Elementen. Besteht aus Systemen und Agents, welche auf den Netzelementen laufen. Macht Queries über die Agents.}\\
+\hline
+SSH - Secure Shell & \textnormal{SSH dient dem Remote Management von Server und Netz Elementen. Verschlüsselter Transfer von Login Daten. Basiert auf TCP Port 22.}\\
+\hline
+TCP - Transmission Control Protocol & \textnormal{TCP ist auf Layer 4 ein Transport-Protokoll, hat Protokoll-Nr. 6. TCP ist verbindungsorientiert und macht End-to-End Fehlersicherung und Flow-Control. Es ermöglicht virtuelle Full-Duplex Verbindungen. Eine TCP-Verbindung startet mit einem 3-way Handshake (ermöglicht DoS Attacke). Verwaltet Ports (16 Bit Adresse) für überliegende Andwendungen:}\\
+& \vspace{-5\baselineskip}\begin{itemize}
+\setlength{\itemsep}{0pt}
+    \setlength{\parskip}{0pt}
+    \item 0 - 1023: Well known Ports (vergeben von IANA)
+    \item 1024 - 49151: Registered Ports (zB 8080 alternativer Port für http)
+    \item 49152-65535: Dynamic oder private Ports (Kommunikation zwischen TCP-Schichten)
+\end{itemize}\\
+& \includegraphics[width =  0.3\columnwidth]{Bilder/Bild_2025-04-01_165950078.png}\\
+& \textbf{TCP 3-Way Handshake und Teardown}\\
+& \textnormal{ACK, SYN und FIN sind Flags die gesetzt werden.}\\
+& \includegraphics[width =  0.3\columnwidth]{Bilder/Bild_2025-04-01_171959896.png}\\
+\hline
+Telnet - (unverschlüsselt) & \textnormal{Telnet emuliert ein virtuelle Terminal. Es ermöglicht das remote einloggen auf anderen Systemen. TCP Port 23. Login und Passwörter werden in Klartext übertragen!}\\
+\hline
+TFTP - Trivial File Transfer Protocol & \textnormal{TFTP ist ein einfaches Protokoll für den File-Transfer. Passt in ein ROM. Basiert auf UDP und kann mehrere Clients unterstützen (neuer Port für jeden Client). Verwendet Port 69 UDP. Ohne Login. Super Tool für Router, Firewalls oder Linux Rechner remote aufzusetzen.}\\
+\hline
+UDP - User Datagram Protocol & \textnormal{UDP ist das zweitwichtigste Protokoll nach TCP und ist, da es verbindungslos ist. Jedoch ist nicht garantiert, dass die Reihenfolge der empfangenen Dateien stimmt (muss selbst implementiert werden). Das Protokoll befindet sich auf Layer 4, hat Protokoll Nummer 17 und ist ein Datagram-Dienst. Wie TCP ermöglicht Full-Duplex Verbindungen.}\\ 
+& \includegraphics[width =  0.3\columnwidth]{Bilder/Bild_2025-04-01_173624967.png}\\
+& \textbf{UDP Header}\\
+& \includegraphics[width =  0.3\columnwidth]{Bilder/Bild_2025-04-01_173903125.png}\\
+\hline
+\end{longtable}
+\vspace{-3em}
+\chapter{Bridge / Switch}
+\vspace{-2em}
+\begin{longtable}{|p{3cm}|p{16cm}|}
+\hline
+\textbf{Begriff} & \textbf{Erklärung} \\
+\hline
+Bridge & \textnormal{Besteht aus einem Host mi zwei oder mehr NIC (Network Interface Card) und ihren Treiber (Verbindet LAN auf Layer 2). Die Bridge legt pro Port eine SAT (Source Address Table) an und trägt dort für jeden eingehenden Frame die MAC-Source Adresse ein. Die Bridge leitet die Frames an bekannte Adressdaten nur noch in das entsprechende LAN. Die Einträge in die SAT haben einen Zeitstempel, welcher nach einer bestimmten Zeit ungültig (ageing). Frames mit unbekannter Zieladresse werden an alle Netze weitergeleitet, ausser des Quell-LANs. Die Bridge senkt Traffic innerhalb eines LANs.}\\
+\hline
+MST - Minimum Spanning Tree & \textnormal{Wenn die Verbindungen zwischen Switches eine Schlaufe bilden, werden Broadcasts immer weitergeleitet und erzeugen dadurch einen Broadcast Sturm. Beim Aufstarten werden BPDU Frames (Bridge Protocol Data Unit) versendet. Dadurch werden MST abgebildet. Die nicht zum MST gehörenden Links werden erst aktiviert, wenn ein Link des MST ausfällt.}\\
+\hline
+STP - Spanning Tree Protocol & \textnormal{Die BPDU enthalten einen 64 Bit BID-Feld bestehend aus 2 Byte Prio-ID und der MAC-Adresse des Manageable Switch. Der Switch mit kleinster BID wird Root des Baumes. Der Tree entsteht durch minimieren der Kosten von der Root zu den Knoten.}\\
+\hline
+Switch & \textnormal{Ein Switch ist eine transparente Multi-Port-Bridge, es ist ein Host mit einem NIC pro Port. Transparent bedeutet, dass die Frames unverändert bleiben. Ein Anschluss ist eine Collision Domain. Hat ein Switch nur einen Host an einem Port, nennt man das Micro Segmentation. Dabei wird full duplex mit dem Host kommuniziert. Broadcasts gehen in alle Segmente / Anschlüsse ausser dem Quellanschluss. Jedoch bleibt eine Broadcast Domain und wird von einem Router begrenzt. Managed Switches sind remote konfigurierbar, nur sie enthalten einen kleinen Host mit NIC.}\\
+& \textbf{Switch im Einsatz}\\
+& 
+\vspace{-5\baselineskip}
+\begin{itemize}
+\setlength{\itemsep}{0pt}
+    \setlength{\parskip}{0pt}
+    \item Jede Verbindung (exkl. Hub) ist eine individuelle Collision Domain
+    \item Hub: Crash wenn zwei gleichzeitig senden
+    \item Switch: Unabhängiges NIC pro Port $\rightarrow$ besser geschützt vor Crashes
+\end{itemize}\\
+& \includegraphics[width =  0.2\columnwidth]{Bilder/Bild_2025-05-21_092943242.png}\\
+\hline
+\end{longtable}
+\vspace{-3em}
+\chapter{Fehlererkennung/-korrektur}
+\vspace{-2em}
+\begin{longtable}{|p{3cm}|p{16cm}|}
+\hline
+\textbf{Begriff} & \textbf{Erklärung} \\
+\hline
+Block-Codes, Systematische Block-Codes & Ein Nachrichtenwort in ein Codewort von fixer Länge (n) abgebildet. Die Information wird portioniert in m Binärstellen durch k Kontrollstellen erweitert:\\ 
+&\includegraphics[width =  0.07\columnwidth]{Bilder/Bild_2025-06-17_142154918.png} Das k-Bit wird mit einer xor-Funktion generiert.\\
+\hline
+CRC - Cyclic Redundancy Check & CRC wird verwendet, um eine Prüfsumme zu erstellen und damit Fehler zu detektieren. Die Methode ist sehr effizient, da zu den Nachrichten nur eine relativ kurze Sequenz angefügt wird. Es werden auf Polynomcodes verwendet: $110001 = 1x^5 + 1x^4 + 0x^3 + 0x^2 + 0x^1 + 1x^0 = x^5 + x^4 + 1$\\
+& Bei der Polynomcode-Methode einigen sich Sender und Empfänger zuerst auf ein Generatorpolynom $G(x)$. Das höchste und das tiefste Generatorbit muss jeweils eine 1 sein. Der Frame muss länger als $G(x)$ sein. Am Ende wird ein Bit ergänzt, sodass der Frame durch $G(x)$ teilbar ist. Der Empfänger teilt der Frame durch $G(x)$. Entsteht ein Rest, ist ein Übertragungsfehler entstanden.\\
+& \includegraphics[width =  0.2\columnwidth]{Bilder/Bild_2025-06-17_154127490.png}\\
+\hline
+Doppelbitfehler & Um zwei Bitfehler erkennen zu können, wird das Code-Konstrukt zusätzlich mit einem Parity Bit ergänzt. Die Auswertung erfolgt dann wiefolgt: Keine Fehler, wenn Prüfstellen und Parity OK. Einzelbit Fehler, wenn Party Bit Falsch. Die Original-Prüfstellen geben den Fehlerort an. Doppelbitfehler, wenn Paritybit OK, jedoch die Prüfstellen geben Fehler an.\\
+& \includegraphics[width =  0.2\columnwidth]{Bilder/Bild_2025-06-17_150333474.png}\\
+\hline
+Hamming Verfahren & Die einzelnen Prüfstellen werden so auf eine gerade Zahl von 1 ergänzt. Beim Hamming Verfahren wird jeweils nur eine Auswahl der Nachricht ergänzt. Die Bitpostitionen mit zweier Potenzen sind Prüfbits. Alle anderen Bits sind Datenbits.\\
+& \includegraphics[width =  0.15\columnwidth]{Bilder/20250617_124220162_iOS.png}\\
+& Hamming Codes können nur Einzelbitfehler erkennen.\\
+\hline
+Hammingdistanz d / h& Beschreibt die Entfernung zweier Codeworte und entspricht der Anzahl der Binärstellen, in denen sich die beiden Codeworte unterscheiden. Die Hammingdistanz zwischen allen Codeworten ist die Hammingdistanz eines Codes.\\
+&  \textbf{Wie viele Fehler korrigieren: $d-1$ Fehler erkennen, $floor\left[ \frac{d-1}{2} \right]$, Fehler korrigieren.}\\
+\hline
+Interleaving & Interleaving lindert das Problem von Burstfehler. Durch Interleaving kann der Burstfehler in verschiedene Nachrichtenbits verteilt werden.\\
+& \includegraphics[width =  0.15\columnwidth]{Bilder/Bild_2025-06-17_145417714.png}\\
+\hline
+\end{longtable}
+\vspace{-3em}
+\chapter{Verschlüsselung}
+\vspace{-2em}
+\begin{longtable}{|p{3cm}|p{16cm}|}
+\hline
+\textbf{Begriff} & \textbf{Erklärung} \\
+\hline
+Asymmetrische Verschlüsselung & Bei der asymmetrischen Verschlüsselung wird ein Schlüsselpaar generiert (Public/Private Key). Die Schlüssel gehören zusammen, sind aber ungleich in Aufbau und Funktion. Public Keys sind für alle zugänglich, mit welchen man den Klartext verschlüsseln kann. Nur mit dem private Key kann man aus dem Ciphertext wieder den Klartext herstellen. Das Verfahren ist sehr rechenintensiv.\\
+& \textbf{Beispiele: }RSA, ECC\\
+\hline
+Digitale Signatur & Eine leicht modifizierte Version der asymmetrischen Verschlüsselung wird für die Authentisierung mittels Signatur. File wird mit dem private Key verschlüsselt. Die Entschlüsselung geschieht mit dem public Key. Dabei wird ein Hash-Wert erzeugt und dann mit dem private Key verschlüsset (signieren). Die übertragene Signatur kann entschlüsselt werden und decodiert werden. So kann geprüft werden, ob die Nachricht von einem bekannten Sender stammt.\\
+\hline
+Hashfunktion & Eine Hashfunktioin ist eine Abbildung, die eine grosse Eingabemenge auf eine kleinere Zielmenge (Hashwerte) abbildet. Kollisionen werden entsprechend passieren. Jede Veränderung des Inputs sollte möglichst eine Veränderung des Hashwertes hervorrufen. Aus dem Hashwert kann nicht auf die Daten werden geschlossen.\\
+\hline
+Symmetrische Verschlüsselung & Der Plaintext wird mit einem symmetrischen Schlüssel verschlüsselt, dadurch entsteht der Ciphertext. Sofern der Empfänger der Schlüssel besitzt, kann dieser den Ciphertext entschlüsseln. Es besteht die Gefahr, dass der Schlüssel leakt. Ist der Schlüssel öffentlich, können Drittpersonen den Ciphertext entschlüsseln.\\
+& \textbf{Beispiele: } DES, 3DES, AES, IDEA, ...\\
+\hline
+\end{longtable}

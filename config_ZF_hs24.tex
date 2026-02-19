@@ -1,0 +1,145 @@
+\usepackage{graphicx}
+\usepackage{titlesec}
+\usepackage{amsmath}
+\usepackage[german]{datetime}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{kantlipsum}
+\usepackage[ngerman]{babel}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{chngcntr}
+\usepackage{tocloft}
+\usepackage{titlepic}
+\usepackage{array}
+\usepackage{setspace}
+\usepackage{url}
+\usepackage[colorlinks=false]{hyperref}
+\usepackage{tabularx}
+\usepackage{multicol}
+\usepackage{listings}
+\usepackage{minted}
+\usepackage{tcolorbox}
+\usepackage{xcolor}
+\usepackage{amssymb}
+\usepackage{mathrsfs}
+\usepackage{trsym,trfsigns}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{longtable}
+
+% Definition der Orange-Töne
+\definecolor{VeryLightOrange}{HTML}{CD5C5C}
+\definecolor{LightOrange}{HTML}{DC143C}
+\definecolor{MediumOrange}{HTML}{B22222}
+\definecolor{DarkOrange}{HTML}{8B0000}
+
+% Definition der Blau-Töne
+\definecolor{LightBlue}{HTML}{EAF7FF}
+\definecolor{DarkBlue}{HTML}{005F9E}
+
+%-----Seitenränder-----%
+\usepackage[a4paper, left=0.5cm, right=0.5cm, top=2cm, bottom=2cm]{geometry}
+
+\renewcommand{\normalsize}{\fontsize{4pt}{2pt}\selectfont}
+
+%-----KAPITEL Formate-----%
+\titleformat{\chapter}[display]
+  {\normalfont\Huge\bfseries}
+  {\thechapter}
+  {10pt}
+  {\vspace*{-1ex}} % <- weniger Abstand nach der Kapitelnummer
+\titlespacing*{\chapter}
+  {0pt}{-20pt}{0pt} % <- linker Einzug, Abstand davor, Abstand danach
+
+% Seitenumbruch nach \chapter deaktivieren
+\makeatletter
+\def\@makechapterhead#1{%
+  {\parindent \z@ \raggedright \normalfont
+   \Huge\bfseries \thechapter\quad #1\par\nobreak\vskip 0pt}}
+\def\@makeschapterhead#1{%
+  {\parindent \z@ \raggedright \normalfont
+   \Huge\bfseries #1\par\nobreak\vskip 0pt}}
+\renewcommand{\chapter}{\@startsection {chapter}{0}{\z@}%
+  {-3.5ex \@plus -1ex \@minus -.2ex}%
+  {2.3ex \@plus.2ex}%
+  {\normalfont\large\bfseries}}
+\makeatother
+
+% SECTION: kleiner + weniger Abstand
+\titleformat{\section}
+  {\normalfont\large\bfseries}
+  {\thesection}{1em}{}
+\titlespacing*{\section}
+  {0pt}{0pt}{0pt}
+
+% SECTION: kleiner + weniger Abstand
+\titleformat{\subsection}
+  {\normalfont\small\bfseries}
+  {\thesubsection}{1em}{}
+\titlespacing*{\section}
+  {0pt}{0pt}{0pt}
+
+% SECTION: kleiner + weniger Abstand
+\titleformat{\subsubsection}
+  {\normalfont\small}
+  {\thesubsubsection}{1em}{}
+\titlespacing*{\section}
+  {0pt}{0pt}{0pt}
+  
+%-----Spalteneinstellungen-----%
+\setlength{\columnsep}{20pt}
+\setlength{\columnseprule}{0.5pt} % Dicke der vertikalen Linie
+
+%-----Kopf- und Fusszeile-----%
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\today}
+\chead{}
+\rhead{DCS - Eric Lindegger}
+\renewcommand{\headrulewidth}{0.1pt}
+\lfoot{HSLU T\&A}
+\cfoot{}
+\rfoot{\thepage}
+\renewcommand{\footrulewidth}{0.1pt}
+%Kopf- und Fusszeile erzwingen überall
+\patchcmd{\chapter}{\thispagestyle{plain}}{\thispagestyle{fancy}}{}{}
+
+%-----Zähler-----%
+\newcounter{simplecount}
+\setcounter{simplecount}{0}
+\renewcommand{\theequation}{\arabic{simplecount}}
+\newcommand{\owncount}{\refstepcounter{simplecount}}
+
+\newcounter{simplecount2}
+\setcounter{simplecount2}{0}
+\renewcommand{\thetable}{\arabic{simplecount2}}
+\newcommand{\tabularcount}{\refstepcounter{simplecount2}}
+
+\newcounter{simplecount3}
+\setcounter{simplecount3}{0}
+\renewcommand{\thefigure}{\arabic{simplecount3}}
+\newcommand{\figurecount}{\refstepcounter{simplecount3}}
+
+%-----Abbildungsbeschriftung-----%
+\counterwithout{figure}{chapter}
+
+\renewcommand{\cftfigpresnum}{Abbildung }
+\renewcommand{\cfttabpresnum}{Tabelle }
+
+\renewcommand{\cftfigaftersnum}{:}
+\renewcommand{\cfttabaftersnum}{:}
+
+\setlength{\cftfignumwidth}{2.5cm}
+\setlength{\cfttabnumwidth}{2.5cm}
+
+\setlength{\cftfigindent}{0cm}
+\setlength{\cfttabindent}{0cm}
+
+\renewcommand{\figurename}{Abbbildung}
+\renewcommand{\tablename}{Tabelle}
+
+\setlength{\parindent}{0pt}
